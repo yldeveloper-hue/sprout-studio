@@ -1,0 +1,2369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprout Studio — Plant Nursery, Bijapur</title>
+<meta name="description" content="Sprout Studio is a plant nursery in Bijapur, Karnataka. Order indoor and outdoor plants online, with delivery across Karnataka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --base:#FAF6EE;
+    --base-dim:#F2EBDC;
+    --ink:#1F2A1A;
+    --ink-soft:#4B5644;
+    --green:#3A5A36;
+    --green-deep:#2A4226;
+    --terracotta:#C2622D;
+    --terracotta-deep:#A24F22;
+    --marigold:#E8C547;
+    --line:#D8CFB8;
+    --card:#FFFFFF;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(31,42,26,0.06), 0 8px 24px rgba(31,42,26,0.06);
+    --font-display:'Fraunces', serif;
+    --font-body:'Inter', sans-serif;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--base);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  img{max-width:100%; display:block;}
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  ::selection{background:var(--marigold); color:var(--ink);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+    outline:3px solid var(--terracotta);
+    outline-offset:2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- utility ---------- */
+  .eyebrow{
+    font-family:var(--font-body);
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--terracotta-deep);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:1px;
+    background:var(--terracotta);
+    display:inline-block;
+  }
+
+  h1,h2,h3,h4{
+    font-family:var(--font-display);
+    color:var(--ink);
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.08;
+  }
+
+  .soil-rule{
+    height:6px;
+    width:100%;
+    background:
+      repeating-linear-gradient(90deg,
+        var(--terracotta) 0px, var(--terracotta) 26px,
+        transparent 26px, transparent 34px);
+    opacity:0.85;
+    border-radius:6px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:14.5px;
+    padding:13px 24px;
+    border-radius:999px;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-primary{
+    background:var(--green);
+    color:#fff;
+  }
+  .btn-primary:hover{background:var(--green-deep); box-shadow:0 6px 18px rgba(58,90,54,0.28);}
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--ink);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{background:var(--ink); color:var(--base);}
+  .btn-whatsapp{
+    background:#25D366;
+    color:#0b3318;
+  }
+  .btn-whatsapp:hover{background:#1ebd5a; box-shadow:0 6px 18px rgba(37,211,102,0.35);}
+  .btn-block{width:100%;}
+
+  /* ---------- liquid metal button ---------- */
+  .lm-btn{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    border:none;
+    border-radius:999px;
+    padding:13px 28px;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:14.5px;
+    letter-spacing:0.01em;
+    color:#e7e7e4;
+    cursor:pointer;
+    text-decoration:none;
+    background:linear-gradient(180deg, #232323 0%, #000000 100%);
+    isolation:isolate;
+    overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.35),
+      0 30px 14px 0 rgba(20,18,12,0.03),
+      0 18px 11px 0 rgba(20,18,12,0.08),
+      0 8px 8px 0 rgba(20,18,12,0.12),
+      0 2px 4px 0 rgba(20,18,12,0.18);
+    transform:translateY(0) scale(1);
+    transition:transform .6s cubic-bezier(0.34,1.56,0.64,1), box-shadow .2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .lm-btn:hover{
+    transform:translateY(-2px) scale(1.025);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.45),
+      0 14px 8px 0 rgba(20,18,12,0.05),
+      0 8px 6px 0 rgba(20,18,12,0.12),
+      0 4px 4px 0 rgba(20,18,12,0.16),
+      0 1px 2px 0 rgba(20,18,12,0.22);
+  }
+  .lm-btn:active, .lm-btn.is-pressed{
+    transform:translateY(1px) scale(0.97);
+    box-shadow:0 0 0 1px rgba(0,0,0,0.5), inset 0 2px 5px rgba(0,0,0,0.5);
+    transition:transform .15s cubic-bezier(0.4,0,0.2,1), box-shadow .15s cubic-bezier(0.4,0,0.2,1);
+  }
+  .lm-btn__shimmer{
+    position:absolute;
+    inset:-35%;
+    z-index:0;
+    background:conic-gradient(from 0deg,
+      #050505 0deg, #9aa1ab 35deg, #f4f6f8 70deg, #cf9a8f 105deg,
+      #050505 140deg, #88a9c9 180deg, #e7eaed 215deg, #4d525a 250deg,
+      #050505 290deg, #a7adb6 330deg, #050505 360deg);
+    filter:blur(7px) saturate(1.15);
+    opacity:0.9;
+    animation:lm-spin 9s linear infinite;
+  }
+  .lm-btn:hover .lm-btn__shimmer{animation-duration:5.4s;}
+  .lm-btn.is-burst .lm-btn__shimmer{animation-duration:2.1s;}
+  .lm-btn__sweep{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.4) 47%, rgba(255,255,255,0.05) 52%, transparent 70%);
+    background-size:240% 240%;
+    mix-blend-mode:screen;
+    animation:lm-sweep 4.2s ease-in-out infinite;
+    pointer-events:none;
+  }
+  .lm-btn__face{
+    position:absolute;
+    inset:2px;
+    z-index:2;
+    border-radius:999px;
+    background:linear-gradient(180deg, rgba(15,15,15,0.42) 0%, rgba(0,0,0,0.7) 100%);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,0.08);
+    pointer-events:none;
+  }
+  .lm-btn__content{
+    position:relative;
+    z-index:3;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    text-shadow:0 1px 2px rgba(0,0,0,0.6);
+    pointer-events:none;
+    white-space:nowrap;
+  }
+  .lm-btn__icon{flex-shrink:0; display:flex; filter:drop-shadow(0 1px 1px rgba(0,0,0,0.5));}
+  .lm-btn__icon svg{display:block;}
+  .lm-btn__ripple{
+    position:absolute;
+    z-index:3;
+    width:20px; height:20px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 70%);
+    transform:translate(-50%,-50%) scale(0);
+    pointer-events:none;
+    animation:lm-ripple .6s ease-out forwards;
+  }
+  @keyframes lm-spin{ to { transform:rotate(360deg); } }
+  @keyframes lm-sweep{
+    0%, 100%{ background-position:0% 0%; }
+    50%{ background-position:100% 100%; }
+  }
+  @keyframes lm-ripple{
+    0%{ transform:translate(-50%,-50%) scale(0); opacity:.6; }
+    100%{ transform:translate(-50%,-50%) scale(4.5); opacity:0; }
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:60;
+    background:rgba(250,246,238,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+  }
+  .brand-mark{
+    width:38px; height:38px;
+    border-radius:10px;
+    background:var(--green);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .brand-name{
+    font-family:var(--font-display);
+    font-size:21px;
+    font-weight:600;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .brand-name span{color:var(--terracotta);}
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:30px;
+    list-style:none;
+  }
+  .nav-links a{
+    text-decoration:none;
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--ink-soft);
+    transition:color .15s ease;
+    position:relative;
+  }
+  .nav-links a:hover{color:var(--ink);}
+
+  .nav-cta{display:flex; align-items:center; gap:12px;}
+
+  .nav-toggle{
+    display:none;
+    background:none;
+    border:1.5px solid var(--ink);
+    border-radius:10px;
+    width:42px; height:42px;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+  }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    content:"";
+    display:block;
+    width:18px; height:2px;
+    background:var(--ink);
+    position:relative;
+    transition:transform .2s ease, opacity .2s ease;
+  }
+  .nav-toggle span::before{position:absolute; top:-6px;}
+  .nav-toggle span::after{position:absolute; top:6px;}
+  .nav-toggle.open span{background:transparent;}
+  .nav-toggle.open span::before{transform:translateY(6px) rotate(45deg);}
+  .nav-toggle.open span::after{transform:translateY(-6px) rotate(-45deg);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:64px 0 84px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero-copy h1{
+    font-size:clamp(38px, 5.2vw, 62px);
+    margin:18px 0 22px;
+  }
+  .hero-copy h1 em{
+    font-style:italic;
+    color:var(--green);
+  }
+  .hero-copy p{
+    font-size:17.5px;
+    color:var(--ink-soft);
+    max-width:480px;
+    margin-bottom:32px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:34px;
+  }
+  .hero-meta{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    padding-top:26px;
+    border-top:1px solid var(--line);
+  }
+  .hero-meta div{display:flex; flex-direction:column; gap:2px;}
+  .hero-meta .num{
+    font-family:var(--font-display);
+    font-size:25px;
+    font-weight:600;
+    color:var(--green);
+  }
+  .hero-meta .lbl{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    letter-spacing:0.03em;
+  }
+
+  .hero-visual{
+    position:relative;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    aspect-ratio:4/4.6;
+  }
+  .hero-visual img{
+    width:100%; height:100%;
+    object-fit:cover;
+  }
+  .hero-tag{
+    position:absolute;
+    bottom:18px; left:18px; right:18px;
+    background:rgba(250,246,238,0.92);
+    backdrop-filter:blur(6px);
+    border-radius:12px;
+    padding:14px 16px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.12);
+  }
+  .hero-tag .dot{
+    width:10px; height:10px;
+    border-radius:50%;
+    background:var(--green);
+    flex-shrink:0;
+    box-shadow:0 0 0 4px rgba(58,90,54,0.18);
+  }
+  .hero-tag strong{font-size:13.5px; display:block;}
+  .hero-tag span{font-size:12px; color:var(--ink-soft);}
+
+  .hero-float{
+    position:absolute;
+    top:-16px; right:-16px;
+    width:120px; height:120px;
+    border-radius:50%;
+    overflow:hidden;
+    border:5px solid var(--base);
+    box-shadow:var(--shadow);
+    display:none;
+  }
+  .hero-float img{width:100%; height:100%; object-fit:cover;}
+
+  /* ---------- trail showcase ---------- */
+  .trail-section{
+    padding:0 0 90px;
+  }
+  .trail-frame{
+    position:relative;
+    border-radius:28px;
+    border:1px solid var(--line);
+    background:var(--base-dim);
+    overflow:hidden;
+  }
+  .trail-stage{
+    position:relative;
+    height:540px;
+    width:100%;
+    display:grid;
+    place-content:center;
+    overflow:hidden;
+    cursor:none;
+  }
+  .trail-copy{
+    position:relative;
+    z-index:30;
+    text-align:center;
+    padding:0 24px;
+    pointer-events:none;
+  }
+  .trail-copy .eyebrow{justify-content:center;}
+  .trail-copy h2{
+    font-size:clamp(28px, 4vw, 44px);
+    margin:14px 0 10px;
+    max-width:600px;
+  }
+  .trail-copy p{
+    color:var(--ink-soft);
+    font-size:15px;
+    max-width:380px;
+    margin:0 auto;
+  }
+  .trail-copy .hide-on-touch{display:inline;}
+  .trail-img{
+    position:absolute;
+    width:168px;
+    height:200px;
+    left:0; top:0;
+    transform:translate(-50%, -50%) scale(0);
+    border-radius:18px;
+    object-fit:cover;
+    opacity:0;
+    box-shadow:0 14px 30px rgba(31,42,26,0.22);
+    border:4px solid var(--base);
+    transition:transform .3s cubic-bezier(0.16,1,0.3,1), opacity .3s ease;
+    pointer-events:none;
+  }
+  .trail-img[data-status="active"]{
+    transform:translate(-50%, -50%) scale(1);
+    opacity:1;
+    transition:transform .5s cubic-bezier(0.16,1,0.3,1), opacity .4s ease;
+  }
+  .trail-dot{
+    position:absolute;
+    z-index:40;
+    width:10px; height:10px;
+    border-radius:50%;
+    background:var(--terracotta);
+    transform:translate(-50%, -50%);
+    pointer-events:none;
+    display:none;
+  }
+  @media (hover:hover) and (pointer:fine){
+    .trail-dot{display:block;}
+  }
+
+  @media (max-width:680px){
+    .trail-stage{height:420px;}
+    .trail-img{width:118px; height:142px;}
+    .trail-copy .hide-on-touch{display:none;}
+  }
+
+  /* ---------- marquee strip ---------- */
+  .strip{
+    background:var(--green);
+    color:var(--base);
+    padding:13px 0;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .strip-inner{
+    display:inline-flex;
+    animation:scroll-strip 28s linear infinite;
+  }
+  @keyframes scroll-strip{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  .strip-item{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:0 28px;
+    font-size:13.5px;
+    font-weight:500;
+    letter-spacing:0.02em;
+  }
+  .strip-item::after{
+    content:"•";
+    color:var(--marigold);
+    margin-left:28px;
+  }
+
+  /* ---------- section shell ---------- */
+  section{padding:90px 0;}
+  .section-head{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:24px;
+    margin-bottom:44px;
+    flex-wrap:wrap;
+  }
+  .section-head h2{
+    font-size:clamp(28px, 3.4vw, 40px);
+    margin-top:14px;
+  }
+  .section-head p{
+    color:var(--ink-soft);
+    max-width:380px;
+    font-size:15.5px;
+  }
+
+  /* ---------- categories ---------- */
+  .cat-row{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:18px;
+  }
+  .cat-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:22px;
+    text-align:center;
+    transition:transform .18s ease, box-shadow .18s ease;
+    cursor:pointer;
+    text-decoration:none;
+  }
+  .cat-card:hover{transform:translateY(-4px); box-shadow:var(--shadow);}
+  .cat-icon{
+    width:52px; height:52px;
+    border-radius:50%;
+    background:var(--base-dim);
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 14px;
+  }
+  .cat-card h4{font-size:15.5px; margin-bottom:4px; color:var(--ink);}
+  .cat-card span{font-size:12.5px; color:var(--ink-soft);}
+
+  /* ---------- products ---------- */
+  .filter-row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:38px;
+  }
+  .filter-btn{
+    font-family:var(--font-body);
+    font-size:13.5px;
+    font-weight:600;
+    padding:9px 18px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:var(--card);
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .filter-btn:hover{border-color:var(--green);}
+  .filter-btn.active{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--base);
+  }
+
+  .grid-products{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:24px;
+  }
+
+  .plant-card{
+    background:var(--card);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 1px 2px rgba(31,42,26,0.05);
+    border:1px solid var(--line);
+    transition:transform .2s ease, box-shadow .2s ease;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+  }
+  .plant-card:hover{transform:translateY(-5px); box-shadow:var(--shadow);}
+
+  .plant-stake{
+    position:absolute;
+    top:14px; left:14px;
+    z-index:5;
+    background:var(--marigold);
+    color:var(--ink);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    padding:5px 11px;
+    border-radius:999px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.15);
+  }
+  .plant-stake.low{background:var(--terracotta); color:#fff;}
+
+  .plant-img{
+    aspect-ratio:1/0.95;
+    overflow:hidden;
+    background:var(--base-dim);
+  }
+  .plant-img img{
+    width:100%; height:100%;
+    object-fit:cover;
+    transition:transform .4s ease;
+  }
+  .plant-card:hover .plant-img img{transform:scale(1.06);}
+
+  .plant-body{
+    padding:18px 18px 20px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+  }
+  .plant-cat{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--green);
+    margin-bottom:6px;
+  }
+  .plant-name{
+    font-family:var(--font-display);
+    font-size:19px;
+    font-weight:600;
+    margin-bottom:4px;
+    color:var(--ink);
+  }
+  .plant-latin{
+    font-size:12.5px;
+    font-style:italic;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+  }
+  .plant-foot{
+    margin-top:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .plant-price{
+    font-family:var(--font-display);
+    font-size:19px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .plant-price span{
+    font-size:12px;
+    color:var(--ink-soft);
+    font-family:var(--font-body);
+    font-weight:400;
+    text-decoration:line-through;
+    margin-left:6px;
+  }
+  .add-btn{
+    background:var(--green);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:9px 16px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .15s ease;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .add-btn:hover{background:var(--green-deep);}
+  .add-btn.added{background:var(--terracotta);}
+
+  /* ---------- why / process ---------- */
+  .why-wrap{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:60px;
+    align-items:center;
+  }
+  .why-img{
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    aspect-ratio:4/5;
+  }
+  .why-img img{width:100%; height:100%; object-fit:cover;}
+  .why-list{display:flex; flex-direction:column; gap:26px;}
+  .why-item{
+    display:flex;
+    gap:18px;
+    padding-bottom:26px;
+    border-bottom:1px solid var(--line);
+  }
+  .why-item:last-child{border-bottom:none; padding-bottom:0;}
+  .why-icon{
+    width:46px; height:46px;
+    border-radius:12px;
+    background:var(--base-dim);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .why-item h4{font-size:17px; margin-bottom:6px;}
+  .why-item p{font-size:14.5px; color:var(--ink-soft);}
+
+  /* ---------- order section ---------- */
+  .order-section{
+    background:var(--green-deep);
+    color:var(--base);
+    border-radius:28px;
+    margin:0 24px;
+    padding:0;
+    overflow:hidden;
+  }
+  .order-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:70px 40px;
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:50px;
+  }
+  .order-info .eyebrow{color:var(--marigold);}
+  .order-info .eyebrow::before{background:var(--marigold);}
+  .order-info h2{
+    color:var(--base);
+    font-size:clamp(28px, 3.2vw, 38px);
+    margin:16px 0 18px;
+  }
+  .order-info p{
+    color:rgba(250,246,238,0.78);
+    font-size:15.5px;
+    margin-bottom:28px;
+  }
+  .order-steps{display:flex; flex-direction:column; gap:18px;}
+  .order-step{display:flex; gap:14px; align-items:flex-start;}
+  .order-step .step-num{
+    font-family:var(--font-display);
+    font-size:14px;
+    font-weight:600;
+    width:30px; height:30px;
+    border-radius:50%;
+    background:rgba(250,246,238,0.12);
+    color:var(--marigold);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .order-step h5{font-size:14.5px; color:var(--base); margin-bottom:3px;}
+  .order-step p{font-size:13px; color:rgba(250,246,238,0.65); margin-bottom:0;}
+
+  .order-form{
+    background:var(--base);
+    border-radius:18px;
+    padding:32px;
+    color:var(--ink);
+  }
+  .order-form h3{font-size:21px; margin-bottom:6px;}
+  .order-form > p{font-size:13.5px; color:var(--ink-soft); margin-bottom:24px;}
+
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
+  .form-group{display:flex; flex-direction:column; gap:6px; margin-bottom:14px;}
+  .form-group label{font-size:12.5px; font-weight:600; color:var(--ink-soft); letter-spacing:0.02em;}
+  .form-group input, .form-group select, .form-group textarea{
+    font-family:var(--font-body);
+    font-size:14.5px;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1.5px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+    width:100%;
+    transition:border-color .15s ease;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus{
+    border-color:var(--green);
+    outline:none;
+  }
+  .form-group textarea{resize:vertical; min-height:70px;}
+
+  .cart-summary{
+    background:var(--base-dim);
+    border-radius:12px;
+    padding:16px;
+    margin:18px 0 20px;
+  }
+  .cart-summary h5{font-size:13px; font-weight:600; margin-bottom:10px; color:var(--ink-soft); letter-spacing:0.03em; text-transform:uppercase;}
+  .cart-line{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13.5px;
+    padding:7px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .cart-line:last-of-type{border-bottom:none;}
+  .cart-line .rm{
+    background:none; border:none; color:var(--terracotta); cursor:pointer; font-size:12px; font-weight:600;
+  }
+  .cart-empty{font-size:13px; color:var(--ink-soft); padding:6px 0;}
+  .cart-total{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:10px; padding-top:10px; border-top:1.5px solid var(--ink);
+    font-weight:700; font-size:14.5px;
+  }
+
+  .form-note{font-size:12px; color:var(--ink-soft); margin-top:12px; text-align:center;}
+
+  .form-success{
+    display:none;
+    background:var(--green);
+    color:#fff;
+    border-radius:12px;
+    padding:18px;
+    font-size:14px;
+    text-align:center;
+    margin-top:16px;
+  }
+  .form-success.show{display:block;}
+
+  /* ---------- testimonials ---------- */
+  .testi-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  .testi-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px;
+  }
+  .testi-stars{color:var(--marigold); font-size:14px; margin-bottom:14px; letter-spacing:2px;}
+  .testi-card p{font-size:14.5px; color:var(--ink-soft); margin-bottom:18px;}
+  .testi-person{display:flex; align-items:center; gap:12px;}
+  .testi-avatar{
+    width:38px; height:38px;
+    border-radius:50%;
+    background:var(--green);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:14px;
+    flex-shrink:0;
+  }
+  .testi-person strong{font-size:13.5px; display:block;}
+  .testi-person span{font-size:12px; color:var(--ink-soft);}
+
+  /* ---------- contact / footer ---------- */
+  .contact-wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+  }
+  .contact-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:30px;
+  }
+  .contact-row{
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .contact-row:last-child{border-bottom:none; padding-bottom:0;}
+  .contact-row:first-child{padding-top:0;}
+  .c-icon{
+    width:42px; height:42px;
+    border-radius:11px;
+    background:var(--base-dim);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .contact-row h5{font-size:14.5px; margin-bottom:3px;}
+  .contact-row p, .contact-row a{font-size:13.5px; color:var(--ink-soft); text-decoration:none;}
+  .contact-row a:hover{color:var(--green);}
+
+  .map-frame{
+    border-radius:18px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    height:100%;
+    min-height:340px;
+  }
+  .map-frame iframe{width:100%; height:100%; border:0; display:block;}
+
+  footer{
+    background:var(--ink);
+    color:rgba(250,246,238,0.7);
+    padding:56px 0 28px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:40px;
+    border-bottom:1px solid rgba(250,246,238,0.12);
+  }
+  .footer-brand{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+  .footer-brand .brand-name{color:var(--base);}
+  .footer-col h6{
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:rgba(250,246,238,0.45);
+    margin-bottom:16px;
+  }
+  .footer-col a{
+    display:block;
+    font-size:13.5px;
+    color:rgba(250,246,238,0.75);
+    text-decoration:none;
+    margin-bottom:11px;
+    transition:color .15s ease;
+  }
+  .footer-col a:hover{color:var(--marigold);}
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:24px;
+    font-size:12.5px;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .footer-social{display:flex; gap:10px;}
+  .footer-social a{
+    width:36px; height:36px;
+    border-radius:50%;
+    background:rgba(250,246,238,0.08);
+    display:flex; align-items:center; justify-content:center;
+    text-decoration:none;
+    transition:background .15s ease;
+  }
+  .footer-social a:hover{background:var(--green);}
+
+  /* ---------- floating whatsapp ---------- */
+  .wa-float{
+    position:fixed;
+    bottom:24px; right:24px;
+    z-index:80;
+    width:60px; height:60px;
+    border-radius:50%;
+    background:#25D366;
+    display:flex; align-items:center; justify-content:center;
+    text-decoration:none;
+    box-shadow:0 8px 24px rgba(37,211,102,0.45);
+    animation:wa-pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes wa-pulse{
+    0%, 100%{box-shadow:0 8px 24px rgba(37,211,102,0.45);}
+    50%{box-shadow:0 8px 30px rgba(37,211,102,0.7), 0 0 0 8px rgba(37,211,102,0.12);}
+  }
+  .wa-tooltip{
+    position:absolute;
+    right:72px;
+    top:50%;
+    transform:translateY(-50%);
+    background:var(--ink);
+    color:#fff;
+    font-size:12.5px;
+    font-weight:600;
+    padding:9px 14px;
+    border-radius:8px;
+    white-space:nowrap;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease;
+  }
+  .wa-float:hover .wa-tooltip{opacity:1;}
+
+  /* ---------- mobile cart bar ---------- */
+  .mini-cart-bar{
+    position:fixed;
+    bottom:0; left:0; right:0;
+    background:var(--ink);
+    color:var(--base);
+    padding:14px 20px;
+    display:none;
+    align-items:center;
+    justify-content:space-between;
+    z-index:70;
+    box-shadow:0 -4px 20px rgba(0,0,0,0.2);
+  }
+  .mini-cart-bar.show{display:flex;}
+  .mini-cart-bar span{font-size:13.5px;}
+  .mini-cart-bar strong{font-family:var(--font-display); font-size:16px;}
+  .mini-cart-bar button{
+    background:var(--marigold);
+    color:var(--ink);
+    border:none;
+    padding:10px 18px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:13px;
+    cursor:pointer;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1020px){
+    .grid-products{grid-template-columns:repeat(2, 1fr);}
+    .cat-row{grid-template-columns:repeat(2, 1fr);}
+    .why-wrap{grid-template-columns:1fr; gap:40px;}
+    .why-img{aspect-ratio:16/9; max-height:340px;}
+    .order-inner{grid-template-columns:1fr; padding:50px 28px;}
+    .contact-wrap{grid-template-columns:1fr;}
+    .testi-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr; gap:32px;}
+  }
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr; gap:40px;}
+    .hero-copy p{max-width:none;}
+    .hero-visual{aspect-ratio:16/10; max-height:420px;}
+    .nav-links{
+      position:fixed;
+      top:73px; left:0; right:0;
+      background:var(--base);
+      flex-direction:column;
+      align-items:flex-start;
+      padding:10px 24px 26px;
+      gap:0;
+      border-bottom:1px solid var(--line);
+      transform:translateY(-130%);
+      opacity:0;
+      transition:transform .25s ease, opacity .2s ease;
+      box-shadow:0 12px 24px rgba(0,0,0,0.08);
+    }
+    .nav-links.open{transform:translateY(0); opacity:1;}
+    .nav-links li{width:100%; border-bottom:1px solid var(--line);}
+    .nav-links li:last-child{border-bottom:none;}
+    .nav-links a{display:block; padding:14px 0;}
+    .nav-toggle{display:flex;}
+    .nav-cta .btn-ghost{display:none;}
+    section{padding:60px 0;}
+  }
+
+  @media (max-width:680px){
+    .grid-products{grid-template-columns:1fr 1fr; gap:14px;}
+    .cat-row{grid-template-columns:repeat(2,1fr); gap:12px;}
+    .testi-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr; gap:28px;}
+    .footer-bottom{flex-direction:column; align-items:flex-start;}
+    .plant-name{font-size:16.5px;}
+    .plant-price{font-size:16.5px;}
+    .add-btn{padding:8px 12px; font-size:12px;}
+    .order-form{padding:24px 18px;}
+    .mini-cart-bar.show ~ footer, body:has(.mini-cart-bar.show) .wa-float{bottom:88px;}
+    .section-head{flex-direction:column; align-items:flex-start;}
+  }
+
+  @media (max-width:420px){
+    .grid-products{grid-template-columns:1fr;}
+    .cat-row{grid-template-columns:1fr 1fr;}
+    .wrap{padding:0 18px;}
+  }
+
+  /* ---------- owner login button (header) ---------- */
+  .owner-btn{
+    display:inline-flex; align-items:center; gap:7px;
+    background:var(--base-dim); border:1.5px solid var(--line);
+    color:var(--ink-soft); font-family:var(--font-body);
+    font-size:13px; font-weight:600;
+    padding:9px 16px; border-radius:999px; cursor:pointer;
+    white-space:nowrap;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .owner-btn:hover{background:var(--ink); color:var(--base); border-color:var(--ink);}
+  .owner-btn svg{flex-shrink:0;}
+  @media (max-width:860px){
+    .owner-btn span{display:none;}
+    .owner-btn{padding:9px 11px;}
+  }
+
+  /* ---------- owner admin: login + panel ---------- */
+  .owner-link{
+    background:none; border:none; cursor:pointer;
+    font-family:var(--font-body); font-size:12px;
+    color:var(--base); opacity:0.55; text-decoration:underline;
+    padding:0;
+  }
+  .owner-link:hover{opacity:0.9;}
+  .admin-overlay{
+    display:none;
+    position:fixed; inset:0; z-index:200;
+    background:rgba(31,42,26,0.55);
+    align-items:center; justify-content:center;
+    padding:20px;
+  }
+  .admin-overlay.show{display:flex;}
+  .admin-modal{
+    position:relative;
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:28px;
+    width:100%; max-width:380px;
+    max-height:88vh; overflow-y:auto;
+  }
+  .admin-modal-lg{max-width:640px;}
+  .admin-modal h3{font-size:22px; margin-bottom:4px;}
+  .admin-close{
+    position:absolute; top:14px; right:14px;
+    background:none; border:none; font-size:22px;
+    line-height:1; cursor:pointer; color:var(--ink-soft);
+    width:30px; height:30px;
+  }
+  .admin-modal label{
+    display:block; font-size:13px; font-weight:600;
+    color:var(--ink-soft); margin-bottom:14px;
+  }
+  .admin-modal input, .admin-modal select{
+    display:block; width:100%; margin-top:6px;
+    padding:10px 12px; border:1.5px solid var(--line);
+    border-radius:8px; font-family:var(--font-body);
+    font-size:14.5px; color:var(--ink); background:#fff;
+  }
+  .admin-form{margin-top:14px;}
+  .admin-row{
+    display:flex; gap:12px; align-items:center;
+    padding:12px 0; border-bottom:1px solid var(--line);
+  }
+  .admin-row-img{
+    width:52px; height:52px; border-radius:8px; object-fit:cover; flex-shrink:0;
+  }
+  .admin-row-body{flex:1; min-width:0;}
+  .admin-row-body strong{display:block; font-size:14.5px; margin-bottom:6px;}
+  .admin-row-controls{
+    display:flex; flex-wrap:wrap; align-items:center; gap:14px;
+    font-size:13px; color:var(--ink-soft);
+  }
+  .admin-row-controls label{
+    display:flex; align-items:center; gap:6px;
+    font-size:13px; font-weight:500; margin:0;
+  }
+  .admin-row-controls input[type="number"]{
+    width:80px; margin:0; padding:6px 8px; font-size:13.5px;
+  }
+  .admin-check{cursor:pointer;}
+  .admin-check input{width:auto; display:inline; margin:0;}
+  .admin-delete{
+    background:none; border:none; color:var(--terracotta-deep);
+    font-size:13px; font-weight:600; cursor:pointer; text-decoration:underline;
+    margin-left:auto;
+  }
+  .out-of-stock-badge{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    background:rgba(250,246,238,0.72); color:var(--ink-soft); font-weight:600;
+    font-size:13.5px; letter-spacing:0.02em; text-transform:uppercase; z-index:2;
+  }
+</style>
+<!-- Firebase (powers the owner's live plant admin panel) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <span class="brand-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 22V13" stroke="#FAF6EE" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 13C12 13 5 13 5 6C12 6 12 13 12 13Z" fill="#E8C547"/>
+          <path d="M12 9C12 9 19 9 19 3C12 3 12 9 12 9Z" fill="#FAF6EE"/>
+        </svg>
+      </span>
+      <span class="brand-name">Sprout <span>Studio</span></span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#why">Why us</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost">Visit store</a>
+      <a href="#order" class="btn btn-primary">Order online</a>
+      <button class="owner-btn" id="ownerLoginBtn" title="Owner login" aria-label="Owner login">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="10" width="16" height="10" rx="2"></rect>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+        </svg>
+        <span>Owner login</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Bijapur's neighbourhood nursery</span>
+      <h1>Bring home a little <em>green</em>, grown with care in Bijapur.</h1>
+      <p>Sprout Studio is a small plant shop on Railway Station Road, opposite the SBI ATM. We pot, pack, and hand-deliver healthy indoor and outdoor plants anywhere in Karnataka — pick yours below.</p>
+      <div class="hero-actions">
+        <a href="#shop" class="lm-btn">
+          <span class="lm-btn__shimmer"></span>
+          <span class="lm-btn__sweep"></span>
+          <span class="lm-btn__face"></span>
+          <span class="lm-btn__content">
+            <span class="lm-btn__icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+            </span>
+            Browse the nursery
+          </span>
+        </a>
+        <a href="https://wa.me/917411208351?text=Hi%20Sprout%20Studio%2C%20I%27d%20like%20to%20ask%20about%20your%20plants" target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.06 4c-4.9 0-8.86 3.96-8.86 8.86 0 1.56.41 3.08 1.18 4.42L3.1 21.5l4.34-1.26a8.86 8.86 0 0 0 4.62 1.27c4.9 0 8.86-3.97 8.86-8.86 0-2.36-.92-4.59-2.32-6.33zm-5.54 13.6a7.4 7.4 0 0 1-3.77-1.04l-.27-.16-2.8.81.83-2.74-.18-.28a7.36 7.36 0 0 1-1.14-3.95c0-4.08 3.32-7.39 7.4-7.39 1.97 0 3.83.77 5.22 2.17a7.33 7.33 0 0 1 2.16 5.23c0 4.08-3.32 7.35-7.45 7.35zm4.06-5.5c-.22-.11-1.32-.65-1.52-.73-.2-.07-.36-.11-.5.11-.15.22-.58.73-.71.88-.13.15-.26.16-.48.06-.22-.11-.94-.35-1.8-1.12a6.77 6.77 0 0 1-1.24-1.55c-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.22-.69-1.67-.18-.43-.36-.38-.5-.38-.13 0-.28-.01-.43-.01-.15 0-.39.06-.6.28-.2.22-.79.78-.79 1.9 0 1.12.81 2.2.93 2.35.11.15 1.6 2.45 3.88 3.43.54.24.97.38 1.3.48.55.17 1.04.15 1.43.09.44-.07 1.32-.54 1.5-1.06.19-.52.19-.96.13-1.06-.06-.09-.2-.15-.42-.26z"/></svg>
+          WhatsApp us
+        </a>
+      </div>
+      <div class="hero-meta">
+        <div>
+          <span class="num">120+</span>
+          <span class="lbl">Plant varieties in stock</span>
+        </div>
+        <div>
+          <span class="num">31</span>
+          <span class="lbl">Districts we deliver to</span>
+        </div>
+        <div>
+          <span class="num">4.8★</span>
+          <span class="lbl">Average customer rating</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1545165375-1b744b9ed444?q=80&w=900&auto=format&fit=crop" alt="Healthy potted plants displayed together at Sprout Studio nursery">
+      <div class="hero-tag">
+        <span class="dot"></span>
+        <div>
+          <strong>Monstera Deliciosa</strong>
+          <span>In stock · Ready to deliver this week</span>
+        </div>
+      </div>
+      <div class="hero-float">
+        <img src="https://images.unsplash.com/photo-1462530260150-162092dbf011?q=80&w=300&auto=format&fit=crop" alt="Close-up of a fresh plant leaf">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRAIL SHOWCASE ============ -->
+<section class="trail-section">
+  <div class="wrap">
+    <div class="trail-frame">
+      <div class="trail-stage" id="trailStage">
+        <div class="trail-copy">
+          <span class="eyebrow">A peek inside the nursery</span>
+          <h2>Move your cursor, meet the plants.</h2>
+          <p>Every plant on our shelf, one swipe away. <span class="hide-on-touch">Drag your mouse across this panel to browse a few of our favourites.</span></p>
+        </div>
+        <!-- plant images injected by JS, one <img class="trail-img"> per item -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE STRIP ============ -->
+<div class="strip">
+  <div class="strip-inner" id="stripInner">
+    <!-- duplicated via JS for seamless loop -->
+  </div>
+</div>
+
+<!-- ============ CATEGORIES ============ -->
+<section id="categories">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Find your plant</span>
+        <h2>Shop by category</h2>
+      </div>
+      <p>From low-maintenance succulents to statement Monsteras — every plant is potted fresh when you order.</p>
+    </div>
+    <div class="cat-row">
+      <a href="#shop" class="cat-card" data-filter="Indoor">
+        <span class="cat-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 21V10M12 10C12 10 4 10 4 2C12 2 12 10 12 10Z" stroke="#3A5A36" stroke-width="1.6"/><path d="M12 14C12 14 19 14 19 7C12 7 12 14 12 14Z" stroke="#C2622D" stroke-width="1.6"/></svg>
+        </span>
+        <h4>Indoor Plants</h4>
+        <span>Low light & easy care</span>
+      </a>
+      <a href="#shop" class="cat-card" data-filter="Flowering">
+        <span class="cat-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#3A5A36" stroke-width="1.6"/><path d="M12 9C12 9 10 4 12 3C14 4 12 9 12 9Z" stroke="#C2622D" stroke-width="1.6"/><path d="M15 12C15 12 20 10 21 12C20 14 15 12 15 12Z" stroke="#C2622D" stroke-width="1.6"/><path d="M12 15C12 15 14 20 12 21C10 20 12 15 12 15Z" stroke="#C2622D" stroke-width="1.6"/><path d="M9 12C9 12 4 14 3 12C4 10 9 12 9 12Z" stroke="#C2622D" stroke-width="1.6"/></svg>
+        </span>
+        <h4>Flowering Plants</h4>
+        <span>Colour for your balcony</span>
+      </a>
+      <a href="#shop" class="cat-card" data-filter="Succulents">
+        <span class="cat-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 21C16 21 17 17 17 14C17 10 14 9 12 9C10 9 7 10 7 14C7 17 8 21 12 21Z" stroke="#3A5A36" stroke-width="1.6"/><path d="M12 9C12 9 13 5 16 5" stroke="#C2622D" stroke-width="1.6" stroke-linecap="round"/><path d="M12 9C12 9 11 5 8 5" stroke="#C2622D" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <h4>Succulents</h4>
+        <span>Tiny pots, big charm</span>
+      </a>
+      <a href="#shop" class="cat-card" data-filter="Outdoor">
+        <span class="cat-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 20H19" stroke="#3A5A36" stroke-width="1.6" stroke-linecap="round"/><path d="M12 20V8" stroke="#3A5A36" stroke-width="1.6"/><path d="M12 12C12 12 5 11 5 4C13 4 12 12 12 12Z" stroke="#C2622D" stroke-width="1.6"/><path d="M12 9C12 9 19 8 19 3C11 3 12 9 12 9Z" stroke="#C2622D" stroke-width="1.6"/></svg>
+        </span>
+        <h4>Outdoor & Garden</h4>
+        <span>Hardy, sun-loving picks</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOP / PRODUCTS ============ -->
+<section id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">The nursery shelf</span>
+        <h2>Pick your plants</h2>
+      </div>
+      <p>Add plants to your order, then fill in your delivery details below. We'll confirm everything over WhatsApp or phone.</p>
+    </div>
+
+    <div class="filter-row" id="filterRow">
+      <button class="filter-btn active" data-filter="All">All Plants</button>
+      <button class="filter-btn" data-filter="Indoor">Indoor</button>
+      <button class="filter-btn" data-filter="Flowering">Flowering</button>
+      <button class="filter-btn" data-filter="Succulents">Succulents</button>
+      <button class="filter-btn" data-filter="Outdoor">Outdoor</button>
+    </div>
+
+    <div class="grid-products" id="productGrid">
+      <!-- product cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY US ============ -->
+<section id="why">
+  <div class="wrap why-wrap">
+    <div class="why-img">
+      <img src="https://images.unsplash.com/photo-1758524053425-60f4bc4db675?q=80&w=800&auto=format&fit=crop" alt="Owner tending to potted plants inside Sprout Studio nursery">
+    </div>
+    <div>
+      <span class="eyebrow">Why Sprout Studio</span>
+      <h2 style="margin:14px 0 30px; font-size:clamp(26px,3vw,36px);">Potted by hand, before it ever reaches your door</h2>
+      <div class="why-list">
+        <div class="why-item">
+          <span class="why-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 12L11 14L15 10" stroke="#3A5A36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="9" stroke="#3A5A36" stroke-width="1.6"/></svg>
+          </span>
+          <div>
+            <h4>Healthy plants, checked before dispatch</h4>
+            <p>Every plant is inspected for pests and root health by Archana before it leaves the nursery.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12H7L9 6L13 18L15 12H21" stroke="#C2622D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <h4>Delivery across Karnataka</h4>
+            <p>From Bijapur to Bengaluru, Hubballi to Mangaluru — we pack plants securely so they travel well.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.06 4c-4.9 0-8.86 3.96-8.86 8.86 0 1.56.41 3.08 1.18 4.42L3.1 21.5l4.34-1.26a8.86 8.86 0 0 0 4.62 1.27c4.9 0 8.86-3.97 8.86-8.86 0-2.36-.92-4.59-2.32-6.33z" stroke="#3A5A36" stroke-width="1.6"/></svg>
+          </span>
+          <div>
+            <h4>A real person, one message away</h4>
+            <p>Questions about care, pots, or your order? Message us directly on WhatsApp or call the shop.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <span class="why-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="2" stroke="#C2622D" stroke-width="1.6"/><path d="M8 7V5a4 4 0 0 1 8 0v2" stroke="#C2622D" stroke-width="1.6"/></svg>
+          </span>
+          <div>
+            <h4>Fair, transparent pricing</h4>
+            <p>No hidden charges — the price you see is the price you pay, delivery included in your quote.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORDER SECTION ============ -->
+<section id="order">
+  <div class="order-section">
+    <div class="order-inner">
+      <div class="order-info">
+        <span class="eyebrow">Order online</span>
+        <h2>Tell us what you'd like, we'll handle the rest</h2>
+        <p>Pick plants from the shop above (or just tell us what you're looking for), fill in your delivery address, and submit. Your order details go straight to Archana, the owner, who will personally confirm your order and delivery timeline.</p>
+        <div class="order-steps">
+          <div class="order-step">
+            <span class="step-num">1</span>
+            <div><h5>Add plants to your order</h5><p>Use the "Add" button on any plant card above.</p></div>
+          </div>
+          <div class="order-step">
+            <span class="step-num">2</span>
+            <div><h5>Share your delivery details</h5><p>Fill the form with your name, address and phone number.</p></div>
+          </div>
+          <div class="order-step">
+            <span class="step-num">3</span>
+            <div><h5>We confirm on WhatsApp or call</h5><p>Archana will reach out to confirm pricing and delivery date.</p></div>
+          </div>
+          <div class="order-step">
+            <span class="step-num">4</span>
+            <div><h5>Your plants arrive, packed with care</h5><p>Delivered anywhere in Karnataka, securely potted for transit.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-form">
+        <h3>Place your order</h3>
+        <p>Fields marked * are required. We'll never share your details with anyone else.</p>
+
+        <div class="cart-summary" id="cartSummary">
+          <h5>Your selected plants</h5>
+          <div id="cartLines">
+            <p class="cart-empty">No plants added yet — pick some from the shop above.</p>
+          </div>
+          <div class="cart-total" id="cartTotal" style="display:none;">
+            <span>Estimated total</span>
+            <span id="cartTotalAmount">₹0</span>
+          </div>
+        </div>
+
+        <form id="orderForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custName">Full name *</label>
+              <input type="text" id="custName" required placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label for="custPhone">Phone number *</label>
+              <input type="tel" id="custPhone" required placeholder="10-digit mobile number">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="custEmail">Email (optional)</label>
+            <input type="email" id="custEmail" placeholder="you@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="custAddress">Delivery address *</label>
+            <textarea id="custAddress" required placeholder="House/Flat no., Street, Landmark"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custCity">City / Town *</label>
+              <input type="text" id="custCity" required placeholder="e.g. Bengaluru">
+            </div>
+            <div class="form-group">
+              <label for="custDistrict">District *</label>
+              <select id="custDistrict" required>
+                <option value="">Select district</option>
+                <option>Vijayapura (Bijapur)</option>
+                <option>Bagalkot</option>
+                <option>Belagavi</option>
+                <option>Ballari</option>
+                <option>Bengaluru Rural</option>
+                <option>Bengaluru Urban</option>
+                <option>Bidar</option>
+                <option>Chamarajanagar</option>
+                <option>Chikballapur</option>
+                <option>Chikkamagaluru</option>
+                <option>Chitradurga</option>
+                <option>Dakshina Kannada</option>
+                <option>Davanagere</option>
+                <option>Dharwad</option>
+                <option>Gadag</option>
+                <option>Hassan</option>
+                <option>Haveri</option>
+                <option>Kalaburagi</option>
+                <option>Kodagu</option>
+                <option>Kolar</option>
+                <option>Koppal</option>
+                <option>Mandya</option>
+                <option>Mysuru</option>
+                <option>Raichur</option>
+                <option>Ramanagara</option>
+                <option>Shivamogga</option>
+                <option>Tumakuru</option>
+                <option>Udupi</option>
+                <option>Uttara Kannada</option>
+                <option>Vijayanagara</option>
+                <option>Yadgir</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="custPincode">PIN code *</label>
+            <input type="text" id="custPincode" required placeholder="6-digit PIN code" maxlength="6" inputmode="numeric">
+          </div>
+
+          <div class="form-group">
+            <label for="custNote">Order notes (optional)</label>
+            <textarea id="custNote" placeholder="Pot colour preference, gifting note, preferred delivery date, etc."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            Submit order to Sprout Studio
+          </button>
+          <p class="form-note">On submitting, your order opens in WhatsApp addressed to the shop owner — just hit send. You can also call <strong>+91 74112 08351</strong> directly.</p>
+
+          <div class="form-success" id="formSuccess">
+            ✓ Your order summary is ready — confirm it in WhatsApp to send it to Archana.
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Customer love</span>
+        <h2>What plant parents say</h2>
+      </div>
+      <p>A few words from people who've ordered from Sprout Studio.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Ordered a Monstera and two snake plants for my new apartment in Bengaluru. They arrived in great condition and the packing was so careful."</p>
+        <div class="testi-person">
+          <span class="testi-avatar">P</span>
+          <div><strong>Pavithra R.</strong><span>Bengaluru</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Archana ma'am personally called to confirm my order and even gave me care tips on WhatsApp afterwards. That kind of service is rare these days."</p>
+        <div class="testi-person">
+          <span class="testi-avatar">S</span>
+          <div><strong>Suresh K.</strong><span>Hubballi</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Visited the shop near the SBI ATM on Railway Station Road — lovely little nursery, every plant looked well looked after. Bought a tulsi and a peace lily."</p>
+        <div class="testi-person">
+          <span class="testi-avatar">A</span>
+          <div><strong>Anil D.</strong><span>Vijayapura</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Get in touch</span>
+        <h2>Visit, call, or message us</h2>
+      </div>
+      <p>We're happy to help you choose the right plant for your space.</p>
+    </div>
+
+    <div class="contact-wrap">
+      <div class="contact-card">
+        <div class="contact-row">
+          <span class="c-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 10C21 17 12 22 12 22C12 22 3 17 3 10C3 5.03 7.03 1 12 1C16.97 1 21 5.03 21 10Z" stroke="#3A5A36" stroke-width="1.6"/><circle cx="12" cy="10" r="3" stroke="#3A5A36" stroke-width="1.6"/></svg>
+          </span>
+          <div>
+            <h5>Shop location</h5>
+            <p>Sprout Studio, Railway Station Road, in front of SBI ATM, Bijapur (Vijayapura), Karnataka</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="c-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 16.92V19.92C22 20.47 21.55 20.92 21 20.92C9.4 20.92 3 14.52 3 2.92C3 2.37 3.45 1.92 4 1.92H7C7.55 1.92 8 2.37 8 2.92C8 4.49 8.27 6 8.78 7.4C8.91 7.78 8.81 8.21 8.5 8.49L6.6 10.39C8 13.07 10.93 16 13.61 17.4L15.51 15.5C15.79 15.19 16.22 15.09 16.6 15.22C18 15.73 19.51 16 21.08 16C21.63 16 22 16.37 22 16.92Z" stroke="#3A5A36" stroke-width="1.6"/></svg>
+          </span>
+          <div>
+            <h5>Call the owner — Archana</h5>
+            <a href="tel:+917411208351">+91 74112 08351</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="c-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.06 4c-4.9 0-8.86 3.96-8.86 8.86 0 1.56.41 3.08 1.18 4.42L3.1 21.5l4.34-1.26a8.86 8.86 0 0 0 4.62 1.27c4.9 0 8.86-3.97 8.86-8.86 0-2.36-.92-4.59-2.32-6.33z" stroke="#25D366" stroke-width="1.6"/></svg>
+          </span>
+          <div>
+            <h5>WhatsApp</h5>
+            <a href="https://wa.me/917411208351" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="c-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="#3A5A36" stroke-width="1.6"/><path d="M22 6L12 13L2 6" stroke="#3A5A36" stroke-width="1.6"/></svg>
+          </span>
+          <div>
+            <h5>Email</h5>
+            <a href="mailto:shravankumarmathapati3@gmail.com">shravankumarmathapati3@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <span class="c-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#C2622D" stroke-width="1.6"/><path d="M12 7V12L15 14" stroke="#C2622D" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <h5>Shop hours</h5>
+            <p>Open daily, 9:00 AM – 8:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-frame">
+        <iframe
+          src="https://www.google.com/maps?q=Railway+Station+Road+Vijayapura+Karnataka&output=embed"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Map showing Sprout Studio location on Railway Station Road, Vijayapura">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 22V13" stroke="#FAF6EE" stroke-width="2" stroke-linecap="round"/>
+              <path d="M12 13C12 13 5 13 5 6C12 6 12 13 12 13Z" fill="#E8C547"/>
+              <path d="M12 9C12 9 19 9 19 3C12 3 12 9 12 9Z" fill="#FAF6EE"/>
+            </svg>
+          </span>
+          <span class="brand-name">Sprout Studio</span>
+        </div>
+        <p style="font-size:13.5px; max-width:260px; line-height:1.6;">A small plant nursery on Railway Station Road, Bijapur — growing and delivering healthy plants across Karnataka.</p>
+        <div class="footer-social" style="margin-top:18px;">
+          <a href="https://wa.me/917411208351" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FAF6EE"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.06 4c-4.9 0-8.86 3.96-8.86 8.86 0 1.56.41 3.08 1.18 4.42L3.1 21.5l4.34-1.26a8.86 8.86 0 0 0 4.62 1.27c4.9 0 8.86-3.97 8.86-8.86 0-2.36-.92-4.59-2.32-6.33z"/></svg>
+          </a>
+          <a href="tel:+917411208351" aria-label="Call">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FAF6EE"><path d="M22 16.92V19.92C22 20.47 21.55 20.92 21 20.92C9.4 20.92 3 14.52 3 2.92C3 2.37 3.45 1.92 4 1.92H7C7.55 1.92 8 2.37 8 2.92C8 4.49 8.27 6 8.78 7.4C8.91 7.78 8.81 8.21 8.5 8.49L6.6 10.39C8 13.07 10.93 16 13.61 17.4L15.51 15.5C15.79 15.19 16.22 15.09 16.6 15.22C18 15.73 19.51 16 21.08 16C21.63 16 22 16.37 22 16.92Z"/></svg>
+          </a>
+          <a href="mailto:shravankumarmathapati3@gmail.com" aria-label="Email">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FAF6EE"><path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h6>Shop</h6>
+        <a href="#shop">Indoor plants</a>
+        <a href="#shop">Flowering plants</a>
+        <a href="#shop">Succulents</a>
+        <a href="#shop">Outdoor & garden</a>
+      </div>
+      <div class="footer-col">
+        <h6>Company</h6>
+        <a href="#why">Why Sprout Studio</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#order">How ordering works</a>
+        <a href="#contact">Visit the store</a>
+      </div>
+      <div class="footer-col">
+        <h6>Contact</h6>
+        <a href="tel:+917411208351">+91 74112 08351</a>
+        <a href="mailto:shravankumarmathapati3@gmail.com">shravankumarmathapati3@gmail.com</a>
+        <a href="https://wa.me/917411208351" target="_blank" rel="noopener">WhatsApp us</a>
+        <a href="#contact">Railway Station Road, Bijapur</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sprout Studio, Bijapur. Owned & run by Archana. All rights reserved.</span>
+      <span>Delivering plants across all 31 districts of Karnataka 🌿</span>
+      <button class="owner-link" id="ownerLoginLink">Owner login</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING WHATSAPP ============ -->
+<a href="https://wa.me/917411208351?text=Hi%20Sprout%20Studio%2C%20I%27d%20like%20to%20know%20more%20about%20your%20plants"
+   target="_blank" rel="noopener" class="wa-float" aria-label="Chat with Sprout Studio on WhatsApp">
+  <span class="wa-tooltip">Chat with us</span>
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.06 4c-4.9 0-8.86 3.96-8.86 8.86 0 1.56.41 3.08 1.18 4.42L3.1 21.5l4.34-1.26a8.86 8.86 0 0 0 4.62 1.27c4.9 0 8.86-3.97 8.86-8.86 0-2.36-.92-4.59-2.32-6.33zm-5.54 13.6a7.4 7.4 0 0 1-3.77-1.04l-.27-.16-2.8.81.83-2.74-.18-.28a7.36 7.36 0 0 1-1.14-3.95c0-4.08 3.32-7.39 7.4-7.39 1.97 0 3.83.77 5.22 2.17a7.33 7.33 0 0 1 2.16 5.23c0 4.08-3.32 7.35-7.45 7.35zm4.06-5.5c-.22-.11-1.32-.65-1.52-.73-.2-.07-.36-.11-.5.11-.15.22-.58.73-.71.88-.13.15-.26.16-.48.06-.22-.11-.94-.35-1.8-1.12a6.77 6.77 0 0 1-1.24-1.55c-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.22-.69-1.67-.18-.43-.36-.38-.5-.38-.13 0-.28-.01-.43-.01-.15 0-.39.06-.6.28-.2.22-.79.78-.79 1.9 0 1.12.81 2.2.93 2.35.11.15 1.6 2.45 3.88 3.43.54.24.97.38 1.3.48.55.17 1.04.15 1.43.09.44-.07 1.32-.54 1.5-1.06.19-.52.19-.96.13-1.06-.06-.09-.2-.15-.42-.26z"/></svg>
+</a>
+
+<!-- ============ MOBILE MINI CART BAR ============ -->
+<div class="mini-cart-bar" id="miniCartBar">
+  <span><strong id="miniCartCount">0</strong> plants · <strong id="miniCartAmount">₹0</strong></span>
+  <button onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">View order</button>
+</div>
+
+<!-- ============ OWNER LOGIN MODAL ============ -->
+<div class="admin-overlay" id="loginOverlay">
+  <div class="admin-modal">
+    <button class="admin-close" onclick="closeLoginModal()" aria-label="Close">&times;</button>
+    <h3>Owner login</h3>
+    <p style="font-size:13.5px; color:var(--ink-soft); margin-bottom:18px;">Sign in to add new plants or update prices and stock.</p>
+    <form id="loginForm">
+      <label>Email
+        <input type="email" id="ownerEmail" autocomplete="username" required>
+      </label>
+      <label>Password
+        <input type="password" id="ownerPassword" autocomplete="current-password" required>
+      </label>
+      <p id="loginError" style="color:#A24F22; font-size:13px; display:none; margin:-6px 0 14px;"></p>
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ OWNER ADMIN PANEL ============ -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-modal admin-modal-lg">
+    <button class="admin-close" onclick="closeAdminPanel()" aria-label="Close">&times;</button>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; padding-right:30px;">
+      <h3>Manage plants</h3>
+      <button class="btn btn-ghost" style="padding:9px 18px; font-size:13.5px;" onclick="ownerSignOut()">Sign out</button>
+    </div>
+    <p style="font-size:13.5px; color:var(--ink-soft); margin-bottom:18px;">Changes here go live on the shop instantly for every visitor.</p>
+
+    <details style="margin-bottom:18px; border:1.5px solid var(--line); border-radius:10px; padding:14px 16px;">
+      <summary style="cursor:pointer; font-weight:600; font-size:14.5px;">+ Add a new arrival</summary>
+      <form id="addPlantForm" class="admin-form">
+        <label>Plant name
+          <input type="text" id="newPlantName" required placeholder="e.g. Fiddle Leaf Fig">
+        </label>
+        <label>Latin name (optional)
+          <input type="text" id="newPlantLatin" placeholder="e.g. Ficus lyrata">
+        </label>
+        <label>Category
+          <select id="newPlantCategory">
+            <option value="Indoor">Indoor</option>
+            <option value="Outdoor">Outdoor</option>
+            <option value="Flowering">Flowering</option>
+            <option value="Succulents">Succulents</option>
+          </select>
+        </label>
+        <label>Price (₹)
+          <input type="number" id="newPlantPrice" min="0" required placeholder="e.g. 399">
+        </label>
+        <label>Old / strikethrough price (optional)
+          <input type="number" id="newPlantOldPrice" min="0" placeholder="leave blank if none">
+        </label>
+        <label>Badge text (optional)
+          <input type="text" id="newPlantBadge" placeholder="e.g. New arrival">
+        </label>
+        <label>Image URL
+          <input type="url" id="newPlantImg" required placeholder="https://...">
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Add plant to shop</button>
+      </form>
+    </details>
+
+    <button class="btn btn-ghost" style="margin-bottom:18px; padding:9px 18px; font-size:13.5px;" onclick="seedDefaultCatalog()">Import starter catalog (12 sample plants)</button>
+
+    <div id="adminPlantList"></div>
+  </div>
+</div>
+
+<script>
+  // ============ FIREBASE SETUP ============
+  // 1. Go to https://console.firebase.google.com and create a free project.
+  // 2. In the project, add a Web App and copy the config object it gives you into firebaseConfig below.
+  // 3. Enable "Firestore Database" (start in production mode) and "Authentication" > Email/Password sign-in.
+  // 4. In Authentication > Users, add ONE user for the shop owner (their email + a password) — that is the only login that will work here.
+  // 5. In Firestore > Rules, set: allow read: if true; allow write: if request.auth != null;
+  const firebaseConfig = {
+    apiKey: "AIzaSyDU3F2ah7rLELt3rLqjIJHBOzR2xC8hwFo",
+    authDomain: "sprout-studio-cc60f.firebaseapp.com",
+    projectId: "sprout-studio-cc60f",
+    storageBucket: "sprout-studio-cc60f.firebasestorage.app",
+    messagingSenderId: "125104621786",
+    appId: "1:125104621786:web:f55985c7724c47204d7de3"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+
+  // ============ PLANT DATA ============
+  // This is only the starter/sample catalog. Once Firebase is connected, the shop
+  // reads live data from Firestore instead — use the "Import starter catalog" button
+  // in the owner panel once to load these into your live database, or just add your
+  // own plants from scratch.
+  const DEFAULT_PLANTS = [
+    {
+      id:1, name:"Money Plant (Pothos)", latin:"Epipremnum aureum", category:"Indoor",
+      price:199, oldPrice:249, badge:"Bestseller",
+      img:"https://images.unsplash.com/photo-1463320726281-696a485928c7?q=80&w=600&auto=format&fit=crop"
+    },
+    {
+      id:2, name:"Snake Plant", latin:"Sansevieria trifasciata", category:"Indoor",
+      price:299, oldPrice:null, badge:"Air purifying",
+      img:"https://images.unsplash.com/photo-1593482892290-f54927ae1bb6?q=80&w=600&auto=format&fit=crop"
+    },
+    {
+      id:3, name:"Monstera Deliciosa", latin:"Monstera deliciosa", category:"Indoor",
+      price:599, oldPrice:699, badge:"Popular",
+      img:"https://images.unsplash.com/photo-1614594975525-e45190c55d0b?q=80&w=600&auto=format&fit=crop"
+    },
+    {
+      id:4, name:"Peace Lily", latin:"Spathiphyllum", category:"Flowering",
+      price:349, oldPrice:null, badge:"Flowering",
+      img:"https://images.unsplash.com/photo-1593691509543-c55fb32d8de5?q=80&w=600&auto=format&fit=crop"
+    },
+    {
+      id:5, name:"Assorted Succulent Set", latin:"Echeveria & Haworthia mix", category:"Succulents",
+      price:249, oldPrice:299, badge:"Set of 3",
+      img:"https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?q=80&w=600&auto=format&fit=crop"
+    },
+    {
+      id:6, name:"Aloe Vera", latin:"Aloe barbadensis", category:"Succulents",
+      price:179, oldPrice:null, badge:"Medicinal",
+      img:"https://images.unsplash.com/photo-1509423350716-97f9360b4e09?q=80&w=600&auto=format&fit=crop"
+    },
+    {
+      id:7, name:"Tulsi (Holy Basil)", latin:"Ocimum tenuiflorum", category:"Outdoor",
+      price:99, oldPrice:null, badge:"Sacred plant",
+      img:"https://images.unsplash.com/photo-1664289283342-7dfd936b4b99?q=80&w=600&auto=format&fit=crop"
+    },
+    {
+      id:8, name:"Areca Palm", latin:"Dypsis lutescens", category:"Outdoor",
+      price:449, oldPrice:549, badge:"Low stock",
+      img:"https://images.unsplash.com/photo-1545241047-6083a3684587?q=80&w=600&auto=format&fit=crop"
+    },
+    {
+      id:9, name:"Jade Plant", latin:"Crassula ovata", category:"Succulents",
+      price:229, oldPrice:null, badge:"Good luck plant",
+      img:"https://images.unsplash.com/photo-1463554050456-f2ed7d3fec09?q=80&w=600&auto=format&fit=crop"
+    },
+    {
+      id:10, name:"Hibiscus", latin:"Hibiscus rosa-sinensis", category:"Flowering",
+      price:279, oldPrice:null, badge:"Flowering",
+      img:"https://images.unsplash.com/photo-1597305877032-0668b3c6413a?q=80&w=600&auto=format&fit=crop"
+    },
+    {
+      id:11, name:"ZZ Plant", latin:"Zamioculcas zamiifolia", category:"Indoor",
+      price:399, oldPrice:null, badge:"Near zero care",
+      img:"https://images.unsplash.com/photo-1632207691143-643e2a9a9361?q=80&w=600&auto=format&fit=crop"
+    },
+    {
+      id:12, name:"Rose Plant", latin:"Rosa hybrid", category:"Flowering",
+      price:329, oldPrice:379, badge:"Flowering",
+      img:"https://images.unsplash.com/photo-1496062031456-07b8f162a322?q=80&w=600&auto=format&fit=crop"
+    }
+  ];
+
+  // ============ STATE ============
+  let PLANTS = []; // populated live from Firestore
+  let cart = []; // {id, qty}
+  let activeFilter = "All";
+
+  // ============ LIVE PLANT SYNC ============
+  function listenPlants(){
+    db.collection('plants').orderBy('createdAt', 'asc').onSnapshot(
+      snapshot => {
+        PLANTS = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        renderProducts();
+        renderCartSummary();
+        renderAdminList();
+      },
+      err => {
+        console.error('Could not load live plant catalog:', err);
+      }
+    );
+  }
+
+  async function seedDefaultCatalog(){
+    if (!confirm('Add the 12 starter plants to your live shop? Skip this if you already added your own plants.')) return;
+    try {
+      const batch = db.batch();
+      DEFAULT_PLANTS.forEach(p => {
+        const { id, ...rest } = p;
+        const ref = db.collection('plants').doc();
+        batch.set(ref, { ...rest, available: true, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+      });
+      await batch.commit();
+      alert('Starter catalog added to your shop.');
+    } catch (err) {
+      alert('Could not import starter catalog: ' + err.message);
+    }
+  }
+
+  function updatePlantField(id, field, value){
+    if (field === 'price' || field === 'oldPrice') value = value === '' ? null : Number(value);
+    db.collection('plants').doc(id).update({ [field]: value })
+      .catch(err => alert('Could not save change: ' + err.message));
+  }
+
+  function deletePlant(id){
+    if (!confirm('Remove this plant from the shop? This cannot be undone.')) return;
+    db.collection('plants').doc(id).delete()
+      .catch(err => alert('Could not delete plant: ' + err.message));
+  }
+
+  // ============ OWNER AUTH ============
+  function openLoginModal(){ document.getElementById('loginOverlay').classList.add('show'); }
+  function closeLoginModal(){
+    document.getElementById('loginOverlay').classList.remove('show');
+    document.getElementById('loginForm').reset();
+    document.getElementById('loginError').style.display = 'none';
+  }
+  function openAdminPanel(){ renderAdminList(); document.getElementById('adminOverlay').classList.add('show'); }
+  function closeAdminPanel(){ document.getElementById('adminOverlay').classList.remove('show'); }
+  function ownerSignOut(){ auth.signOut(); closeAdminPanel(); }
+
+  document.getElementById('ownerLoginLink').addEventListener('click', () => {
+    if (auth.currentUser) openAdminPanel();
+    else openLoginModal();
+  });
+  document.getElementById('ownerLoginBtn').addEventListener('click', () => {
+    if (auth.currentUser) openAdminPanel();
+    else openLoginModal();
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const email = document.getElementById('ownerEmail').value.trim();
+    const password = document.getElementById('ownerPassword').value;
+    const errEl = document.getElementById('loginError');
+    errEl.style.display = 'none';
+    auth.signInWithEmailAndPassword(email, password)
+      .then(() => { closeLoginModal(); openAdminPanel(); })
+      .catch(() => {
+        errEl.textContent = 'Login failed — check the email and password.';
+        errEl.style.display = 'block';
+      });
+  });
+
+  document.getElementById('addPlantForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('newPlantName').value.trim();
+    const latin = document.getElementById('newPlantLatin').value.trim();
+    const category = document.getElementById('newPlantCategory').value;
+    const price = Number(document.getElementById('newPlantPrice').value);
+    const oldPriceRaw = document.getElementById('newPlantOldPrice').value.trim();
+    const oldPrice = oldPriceRaw ? Number(oldPriceRaw) : null;
+    const badge = document.getElementById('newPlantBadge').value.trim() || 'New arrival';
+    const img = document.getElementById('newPlantImg').value.trim();
+
+    if (!name || !price || !img){
+      alert('Please fill in at least the name, price, and image URL.');
+      return;
+    }
+
+    db.collection('plants').add({
+      name, latin, category, price, oldPrice, badge, img,
+      available: true,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }).then(() => {
+      e.target.reset();
+    }).catch(err => alert('Could not add plant: ' + err.message));
+  });
+
+  auth.onAuthStateChanged(user => {
+    const link = document.getElementById('ownerLoginLink');
+    const btn = document.getElementById('ownerLoginBtn');
+    const label = user ? 'Manage plants' : 'Owner login';
+    link.textContent = label;
+    if (btn){
+      btn.title = label;
+      btn.setAttribute('aria-label', label);
+      const span = btn.querySelector('span');
+      if (span) span.textContent = label;
+    }
+  });
+
+  function renderAdminList(){
+    const el = document.getElementById('adminPlantList');
+    if (!el) return;
+    if (PLANTS.length === 0){
+      el.innerHTML = '<p style="font-size:13.5px; color:var(--ink-soft);">No plants yet — add one above, or import the starter catalog.</p>';
+      return;
+    }
+    el.innerHTML = PLANTS.map(p => `
+      <div class="admin-row">
+        <img class="admin-row-img" src="${p.img}" alt="">
+        <div class="admin-row-body">
+          <strong>${p.name}</strong>
+          <div class="admin-row-controls">
+            <label>₹ <input type="number" min="0" value="${p.price}" onchange="updatePlantField('${p.id}','price',this.value)"></label>
+            <label class="admin-check"><input type="checkbox" ${p.available !== false ? 'checked' : ''} onchange="updatePlantField('${p.id}','available',this.checked)"> In stock</label>
+            <button class="admin-delete" onclick="deletePlant('${p.id}')">Delete</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ============ RENDER MARQUEE ============
+  const stripItems = [
+    "🌿 Free delivery on orders above ₹999",
+    "🚚 Delivery across all of Karnataka",
+    "📍 Visit us on Railway Station Road, Bijapur",
+    "💬 Order directly on WhatsApp",
+    "🪴 120+ healthy plant varieties in stock"
+  ];
+  const stripInner = document.getElementById('stripInner');
+  const stripHTML = stripItems.map(t => `<span class="strip-item">${t}</span>`).join('');
+  stripInner.innerHTML = stripHTML + stripHTML; // duplicate for seamless scroll
+
+  // ============ RENDER PRODUCTS ============
+  function renderProducts(){
+    const grid = document.getElementById('productGrid');
+    const list = activeFilter === "All" ? PLANTS : PLANTS.filter(p => p.category === activeFilter);
+    grid.innerHTML = list.map(p => {
+      const inCart = cart.find(c => c.id === p.id);
+      const isLow = p.badge === "Low stock";
+      const outOfStock = p.available === false;
+      return `
+        <div class="plant-card">
+          <span class="plant-stake ${isLow ? 'low' : ''}">${outOfStock ? 'Out of stock' : p.badge}</span>
+          <div class="plant-img" style="position:relative;">
+            ${outOfStock ? '<div class="out-of-stock-badge">Currently unavailable</div>' : ''}
+            <img src="${p.img}" alt="${p.name} plant in a pot, available at Sprout Studio" loading="lazy">
+          </div>
+          <div class="plant-body">
+            <span class="plant-cat">${p.category}</span>
+            <h3 class="plant-name">${p.name}</h3>
+            <p class="plant-latin">${p.latin || ''}</p>
+            <div class="plant-foot">
+              <span class="plant-price">₹${p.price}${p.oldPrice ? `<span>₹${p.oldPrice}</span>` : ''}</span>
+              ${outOfStock
+                ? `<button class="add-btn" disabled style="opacity:0.5; cursor:not-allowed;">Unavailable</button>`
+                : `<button class="add-btn ${inCart ? 'added' : ''}" onclick="toggleCart('${p.id}')">${inCart ? `✓ Added (${inCart.qty})` : '+ Add'}</button>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function toggleCart(id){
+    const existing = cart.find(c => c.id === id);
+    if (existing){
+      existing.qty += 1;
+    } else {
+      cart.push({id, qty:1});
+    }
+    renderProducts();
+    renderCartSummary();
+  }
+
+  function removeFromCart(id){
+    cart = cart.filter(c => c.id !== id);
+    renderProducts();
+    renderCartSummary();
+  }
+
+  function getCartTotal(){
+    return cart.reduce((sum, c) => {
+      const plant = PLANTS.find(p => p.id === c.id);
+      return sum + (plant ? plant.price * c.qty : 0);
+    }, 0);
+  }
+
+  function getCartCount(){
+    return cart.reduce((sum,c) => sum + c.qty, 0);
+  }
+
+  function renderCartSummary(){
+    const linesEl = document.getElementById('cartLines');
+    const totalEl = document.getElementById('cartTotal');
+    const totalAmountEl = document.getElementById('cartTotalAmount');
+
+    if (cart.length === 0){
+      linesEl.innerHTML = '<p class="cart-empty">No plants added yet — pick some from the shop above.</p>';
+      totalEl.style.display = 'none';
+    } else {
+      linesEl.innerHTML = cart.map(c => {
+        const plant = PLANTS.find(p => p.id === c.id);
+        if (!plant) return '';
+        return `
+          <div class="cart-line">
+            <span>${plant.name} × ${c.qty}</span>
+            <span style="display:flex; align-items:center; gap:10px;">
+              ₹${plant.price * c.qty}
+              <button class="rm" onclick="removeFromCart('${plant.id}')">Remove</button>
+            </span>
+          </div>
+        `;
+      }).join('');
+      totalEl.style.display = 'flex';
+      totalAmountEl.textContent = '₹' + getCartTotal();
+    }
+
+    // mobile mini cart bar
+    const bar = document.getElementById('miniCartBar');
+    const count = getCartCount();
+    if (count > 0){
+      bar.classList.add('show');
+      document.getElementById('miniCartCount').textContent = count;
+      document.getElementById('miniCartAmount').textContent = '₹' + getCartTotal();
+    } else {
+      bar.classList.remove('show');
+    }
+  }
+
+  // ============ FILTERS ============
+  document.getElementById('filterRow').addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    renderProducts();
+  });
+
+  document.querySelectorAll('.cat-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      const filter = card.dataset.filter;
+      activeFilter = filter;
+      setTimeout(() => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.filter === filter);
+        });
+        renderProducts();
+      }, 350);
+    });
+  });
+
+  // ============ LIQUID METAL BUTTON ============
+  function initLiquidButtons(){
+    document.querySelectorAll('.lm-btn').forEach(btn => {
+      btn.addEventListener('mousedown', () => btn.classList.add('is-pressed'));
+      btn.addEventListener('mouseup', () => btn.classList.remove('is-pressed'));
+      btn.addEventListener('mouseleave', () => btn.classList.remove('is-pressed'));
+      btn.addEventListener('touchstart', () => btn.classList.add('is-pressed'), { passive: true });
+      btn.addEventListener('touchend', () => btn.classList.remove('is-pressed'));
+
+      btn.addEventListener('click', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        ripple.className = 'lm-btn__ripple';
+        const x = (e.clientX ?? rect.left + rect.width / 2) - rect.left;
+        const y = (e.clientY ?? rect.top + rect.height / 2) - rect.top;
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 650);
+
+        btn.classList.add('is-burst');
+        setTimeout(() => btn.classList.remove('is-burst'), 320);
+      });
+    });
+  }
+
+  // ============ MOBILE NAV ============
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', false);
+    });
+  });
+
+  // ============ ORDER FORM -> WHATSAPP ============
+  const SHOP_WHATSAPP_NUMBER = "917411208351"; // owner Archana's WhatsApp, country code 91 + number
+  const SHOP_OWNER_EMAIL = "shravankumarmathapati3@gmail.com";
+
+  document.getElementById('orderForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const email = document.getElementById('custEmail').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+    const city = document.getElementById('custCity').value.trim();
+    const district = document.getElementById('custDistrict').value;
+    const pincode = document.getElementById('custPincode').value.trim();
+    const note = document.getElementById('custNote').value.trim();
+
+    if (!name || !phone || !address || !city || !district || !pincode){
+      alert("Please fill all required fields marked with * before submitting.");
+      return;
+    }
+
+    let plantLines = "No specific plants selected — please advise on availability.";
+    if (cart.length > 0){
+      plantLines = cart.map(c => {
+        const plant = PLANTS.find(p => p.id === c.id);
+        return `• ${plant.name} × ${c.qty} — ₹${plant.price * c.qty}`;
+      }).join('\n');
+    }
+    const total = getCartTotal();
+
+    const message =
+`New order — Sprout Studio website
+
+Customer: ${name}
+Phone: ${phone}
+${email ? 'Email: ' + email + '\n' : ''}Address: ${address}, ${city}, ${district} - ${pincode}
+
+Plants:
+${plantLines}
+${cart.length > 0 ? '\nEstimated total: ₹' + total : ''}
+${note ? '\nNotes: ' + note : ''}`;
+
+    const encodedMessage = encodeURIComponent(message);
+    const waLink = `https://wa.me/${SHOP_WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+    document.getElementById('formSuccess').classList.add('show');
+    window.open(waLink, '_blank');
+  });
+
+  // ============ TRAIL SHOWCASE (ported from React ImageCursorTrail) ============
+  function initTrailShowcase(){
+    const stage = document.getElementById('trailStage');
+    if (!stage) return;
+
+    // Real plant photography — a mix distinct from the shop grid so this reads
+    // as "more of the nursery" rather than a repeat of the product catalog.
+    const trailImages = [
+      { src:"https://images.unsplash.com/photo-1463320726281-696a485928c7?q=80&w=500&auto=format&fit=crop", alt:"Money plant pothos in a pot" },
+      { src:"https://images.unsplash.com/photo-1463554050456-f2ed7d3fec09?q=80&w=500&auto=format&fit=crop", alt:"Jade plant in a small pot" },
+      { src:"https://images.unsplash.com/photo-1614594975525-e45190c55d0b?q=80&w=500&auto=format&fit=crop", alt:"Monstera deliciosa leaf detail" },
+      { src:"https://images.unsplash.com/photo-1593482892290-f54927ae1bb6?q=80&w=500&auto=format&fit=crop", alt:"Snake plant in a pot" },
+      { src:"https://images.unsplash.com/photo-1509423350716-97f9360b4e09?q=80&w=500&auto=format&fit=crop", alt:"Aloe vera plant in a pot" },
+      { src:"https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?q=80&w=500&auto=format&fit=crop", alt:"Succulent arrangement in small pots" },
+      { src:"https://images.unsplash.com/photo-1593691509543-c55fb32d8de5?q=80&w=500&auto=format&fit=crop", alt:"Peace lily in flower" },
+      { src:"https://images.unsplash.com/photo-1545241047-6083a3684587?q=80&w=500&auto=format&fit=crop", alt:"Areca palm leaves" }
+    ];
+
+    const maxNumberOfImages = 5;
+    const distanceDivisor = 18; // mirrors the original component's `distance` prop
+
+    // Build one <img class="trail-img"> per item, same as the React version's items.map render.
+    const refs = trailImages.map(item => {
+      const img = document.createElement('img');
+      img.className = 'trail-img';
+      img.src = item.src;
+      img.alt = item.alt;
+      img.dataset.status = 'inactive';
+      img.loading = 'lazy';
+      stage.appendChild(img);
+      return img;
+    });
+
+    let currentZIndex = 1;
+    let globalIndex = 0;
+    let last = { x: 0, y: 0 };
+
+    function distanceFromLast(x, y){
+      return Math.hypot(x - last.x, y - last.y);
+    }
+
+    function activate(image, clientX, clientY){
+      const rect = stage.getBoundingClientRect();
+      const relativeX = clientX - rect.left;
+      const relativeY = clientY - rect.top;
+      image.style.left = relativeX + 'px';
+      image.style.top = relativeY + 'px';
+
+      if (currentZIndex > 40) currentZIndex = 1;
+      image.style.zIndex = String(currentZIndex);
+      currentZIndex++;
+
+      image.dataset.status = 'active';
+      last = { x: clientX, y: clientY };
+    }
+
+    function deactivate(image){
+      image.dataset.status = 'inactive';
+    }
+
+    function handleMove(clientX, clientY){
+      if (distanceFromLast(clientX, clientY) > window.innerWidth / distanceDivisor){
+        const lead = refs[globalIndex % refs.length];
+        const tail = refs[(globalIndex - maxNumberOfImages + refs.length * 100) % refs.length];
+        if (lead) activate(lead, clientX, clientY);
+        if (tail && tail !== lead) deactivate(tail);
+        globalIndex++;
+      }
+    }
+
+    stage.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
+    stage.addEventListener('mouseleave', () => {
+      refs.forEach(img => deactivate(img));
+    });
+    stage.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) handleMove(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+  }
+
+  // ============ INIT ============
+  listenPlants();
+  renderProducts();
+  renderCartSummary();
+  initTrailShowcase();
+  initLiquidButtons();
+</script>
+
+</body>
+</html>
